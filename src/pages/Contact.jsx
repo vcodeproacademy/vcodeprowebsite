@@ -34,9 +34,16 @@ export default function Contact() {
     setStatus('submitting');
 
     try {
-      // Simulation delay
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      console.log("Submit Contact Form:", formData);
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIkf-xmnCdyfzSYwmEKAPC9cR5V6Q3xEhjCosEZLsEWscNds87pj443PmrRKM9nU82Ag/exec';
+      const response = await fetch(GOOGLE_SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(formData)
+      });
+
       setStatus('success');
       setFormData({
         name: '',

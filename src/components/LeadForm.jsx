@@ -47,9 +47,7 @@ export default function LeadForm({ isOpen, onClose, selectedCourseDefault = "" }
     setStatus('submitting');
 
     try {
-      // Replace with your Google Apps Script Web App URL
-      // Since it is client side, you can paste the URL directly here or load from env.
-      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby-YOUR-SCRIPT-ID-HERE/exec';
+      const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIkf-xmnCdyfzSYwmEKAPC9cR5V6Q3xEhjCosEZLsEWscNds87pj443PmrRKM9nU82Ag/exec';
       
       // In production mode, submit via fetch. For testing, simulate success if not configured.
       if (GOOGLE_SCRIPT_URL.includes('YOUR-SCRIPT-ID-HERE')) {

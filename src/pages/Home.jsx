@@ -183,6 +183,53 @@ export default function Home({ onOpenEnquiry }) {
         </div>
       </section>
 
+      {/* Learning Experience Gallery Section */}
+      <section className="learning-gallery-section section">
+        <div className="container">
+          <div className="section-header text-center">
+            <span className="section-tag">LEARNING ENVIRONMENT</span>
+            <h2 className="section-title">Flexible Learning Infrastructure</h2>
+            <p className="section-desc">
+              Whether you prefer attending classes from home or getting hands-on experience inside our state-of-the-art labs in Kakkanad, we provide the perfect infrastructure.
+            </p>
+          </div>
+          
+          <div className="learning-gallery-grid">
+            {/* Card 1: Online */}
+            <div className="gallery-card glass-panel">
+              <div className="gallery-img-container">
+                <img src="/students_online.jpg" alt="Online Coding Classroom" className="gallery-img" />
+                <div className="gallery-img-overlay">
+                  <span className="gallery-badge">ONLINE CLASSES</span>
+                </div>
+              </div>
+              <div className="gallery-info">
+                <h3 className="gallery-info-title">Interactive Virtual Classrooms</h3>
+                <p className="gallery-info-desc">
+                  Learn live from active tech leads. Features fully interactive coding sandboxes, real-time screen-sharing, instant Slack/WhatsApp Q&A boards, and session recordings backup.
+                </p>
+              </div>
+            </div>
+
+            {/* Card 2: Offline */}
+            <div className="gallery-card glass-panel">
+              <div className="gallery-img-container">
+                <img src="/students_learning.jpg" alt="Offline Classroom Lab" className="gallery-img" />
+                <div className="gallery-img-overlay">
+                  <span className="gallery-badge">CAMPUS LABS</span>
+                </div>
+              </div>
+              <div className="gallery-info">
+                <h3 className="gallery-info-title">Kakkanad Coding & Incubation Lab</h3>
+                <p className="gallery-info-desc">
+                  Work directly on live client systems at our modern classroom labs. Sit face-to-face with mentors, join mock hackathons, and optimize your developer workflow alongside peers.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* Featured Courses */}
       <section className="featured-courses-section section">
         <div className="container">

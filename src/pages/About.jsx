@@ -73,22 +73,11 @@ export default function About() {
         <div className="container founder-grid">
           <div className="founder-graphics">
             <div className="founder-frame glass-panel">
-              {/* Fallback SVG for founder portrait */}
-              <svg className="founder-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <defs>
-                  <linearGradient id="avatar-grad" x1="0%" y1="0%" x2="100%" y2="100%">
-                    <stop offset="0%" stopColor="#6366f1" />
-                    <stop offset="100%" stopColor="#06b6d4" />
-                  </linearGradient>
-                </defs>
-                <circle cx="50" cy="50" r="40" fill="url(#avatar-grad)" opacity="0.15" />
-                <path d="M50 25C41.7157 25 35 31.7157 35 40C35 48.2843 41.7157 55 50 55C58.2843 55 65 48.2843 65 40C65 31.7157 58.2843 25 50 25Z" fill="url(#avatar-grad)" />
-                <path d="M20 80C20 66.1929 33.4315 55 50 55C66.5685 55 80 66.1929 80 80C80 82.2091 78.2091 84 76 84H24C21.7909 84 20 82.2091 20 80Z" fill="url(#avatar-grad)" />
-              </svg>
+              <img src="/founder.png" alt="Eby K Jose" className="founder-img" />
             </div>
             <div className="founder-badge glass-panel">
-              <span className="badge-name">Director & Founder</span>
-              <span className="badge-firm">VCODE TECHNOLOGIES</span>
+              <span className="badge-name">Eby K Jose</span>
+              <span className="badge-firm">Founder & Director</span>
             </div>
           </div>
           
@@ -99,8 +88,8 @@ export default function About() {
               "The current academic curriculum often lags behind the fast-evolving tech world. At VCODEPRO Academy, we do not teach templates; we make developers, QA leads, and digital marketers solve actual problems. We train you with the exact tools we use to build systems for our global clients."
             </blockquote>
             <div className="founder-meta">
-              <span className="founder-name">Executive Team Lead</span>
-              <span className="founder-title-text">VCODE TECHNOLOGIES & VCODEPRO Academy</span>
+              <span className="founder-name">Eby K Jose</span>
+              <span className="founder-title-text">Founder & Director, VCODEPRO Academy</span>
             </div>
           </div>
         </div>

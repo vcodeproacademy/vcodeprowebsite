@@ -58,9 +58,9 @@ export default function LeadForm({ isOpen, onClose, selectedCourseDefault = "" }
       } else {
         const response = await fetch(GOOGLE_SCRIPT_URL, {
           method: 'POST',
-          mode: 'no-cors', // standard cors mode for Google Apps Script Web Apps
+          mode: 'no-cors',
           headers: {
-            'Content-Type': 'application/json',
+            'Content-Type': 'text/plain',
           },
           body: JSON.stringify(formData)
         });

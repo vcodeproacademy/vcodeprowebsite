@@ -3,6 +3,7 @@ import { BrowserRouter as Router, Routes, Route, Navigate } from 'react-router-d
 import Navbar from './components/Navbar';
 import Footer from './components/Footer';
 import WhatsAppBtn from './components/WhatsAppBtn';
+import GeminiBot from './components/GeminiBot';
 import LeadForm from './components/LeadForm';
 
 // Pages
@@ -13,6 +14,8 @@ import CourseDetail from './pages/CourseDetail';
 import Placements from './pages/Placements';
 import Blog from './pages/Blog';
 import Contact from './pages/Contact';
+import Privacy from './pages/Privacy';
+import Terms from './pages/Terms';
 
 export default function App() {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
@@ -44,6 +47,8 @@ export default function App() {
             <Route path="/placements" element={<Placements />} />
             <Route path="/blog" element={<Blog />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/privacy" element={<Privacy />} />
+            <Route path="/terms" element={<Terms />} />
             {/* Fallback route redirecting back to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
@@ -54,6 +59,9 @@ export default function App() {
 
         {/* Floating WhatsApp Action Button */}
         <WhatsAppBtn />
+
+        {/* Floating Gemini AI Chatbot */}
+        <GeminiBot />
 
         {/* Global Popup Lead Capture Form */}
         <LeadForm 

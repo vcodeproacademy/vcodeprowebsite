@@ -296,7 +296,7 @@ export default function Home({ onOpenEnquiry }) {
                 <span>Book Free Class</span>
                 <PlayCircle size={18} />
               </button>
-              <a href="tel:+919876543210" className="btn btn-secondary">
+              <a href="tel:+916282359553" className="btn btn-secondary">
                 <span>Call Admissions</span>
               </a>
             </div>

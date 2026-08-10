@@ -118,11 +118,11 @@ export default function Footer({ onOpenEnquiry }) {
           <h3 className="footer-title">Get in Touch</h3>
           <div className="contact-item">
             <MapPin size={22} className="contact-icon" />
-            <span className="contact-text">VCODE TECHNOLOGIES, Kochi, Kerala, India</span>
+            <span className="contact-text">VCODEPRO ACADEMY, Kc Arcade, P.O, CSEZ, Kakkanad, Kerala 682037</span>
           </div>
           <div className="contact-item">
             <Phone size={18} className="contact-icon" />
-            <a href="tel:+919876543210" className="contact-text contact-link">+91 9876 543 210</a>
+            <a href="tel:+916282359553" className="contact-text contact-link">+91 6282 359 553</a>
           </div>
           <div className="contact-item">
             <Mail size={18} className="contact-icon" />
@@ -137,8 +137,8 @@ export default function Footer({ onOpenEnquiry }) {
             &copy; {currentYear} VCODEPRO Academy. Created and Powered by VCODE TECHNOLOGIES.
           </p>
           <div className="bottom-links">
-            <a href="#privacy" className="bottom-link">Privacy Policy</a>
-            <a href="#terms" className="bottom-link">Terms & Conditions</a>
+            <Link to="/privacy" className="bottom-link">Privacy Policy</Link>
+            <Link to="/terms" className="bottom-link">Terms & Conditions</Link>
           </div>
         </div>
       </div>

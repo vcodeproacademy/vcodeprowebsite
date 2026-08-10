@@ -89,7 +89,7 @@ export default function Contact() {
                 <MapPin className="c-info-icon" size={24} />
                 <div className="c-info-text">
                   <span className="c-info-label">Academy Address</span>
-                  <span className="c-info-value">VCODE TECHNOLOGIES, Kochi, Kerala, India</span>
+                  <span className="c-info-value">VCODEPRO ACADEMY, Kc Arcade, P.O, CSEZ, Kakkanad, Kerala 682037</span>
                 </div>
               </div>
 
@@ -97,7 +97,7 @@ export default function Contact() {
                 <Phone className="c-info-icon" size={24} />
                 <div className="c-info-text">
                   <span className="c-info-label">Admissions Hotline</span>
-                  <a href="tel:+919876543210" className="c-info-value c-info-link">+91 9876 543 210</a>
+                  <a href="tel:+916282359553" className="c-info-value c-info-link">+91 6282 359 553</a>
                 </div>
               </div>
 
@@ -113,7 +113,7 @@ export default function Contact() {
                 <MessageSquare className="c-info-icon" size={24} />
                 <div className="c-info-text">
                   <span className="c-info-label">WhatsApp Helpline</span>
-                  <a href="https://wa.me/919876543210" target="_blank" rel="noopener noreferrer" className="c-info-value c-info-link">+91 9876 543 210</a>
+                  <a href="https://wa.me/916282359553" target="_blank" rel="noopener noreferrer" className="c-info-value c-info-link">+91 6282 359 553</a>
                 </div>
               </div>
             </div>

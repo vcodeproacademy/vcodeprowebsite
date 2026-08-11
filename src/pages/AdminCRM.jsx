@@ -5,13 +5,14 @@ import {
 } from 'lucide-react';
 import './AdminCRM.css';
 
-// Helper function to calculate SHA-256 hash natively in modern browsers
-async function sha256(message) {
-  const msgBuffer = new TextEncoder().encode(message);
-  const hashBuffer = await crypto.subtle.digest('SHA-256', msgBuffer);
-  const hashArray = Array.from(new Uint8Array(hashBuffer));
-  const hashHex = hashArray.map(b => b.toString(16).padStart(2, '0')).join('');
-  return hashHex;
+// Pure JS hash function that runs in any environment (including non-secure HTTP contexts)
+function simpleHash(str) {
+  let hash = 0;
+  for (let i = 0; i < str.length; i++) {
+    hash = (hash << 5) - hash + str.charCodeAt(i);
+    hash |= 0; // Convert to 32bit integer
+  }
+  return hash.toString(36);
 }
 
 export default function AdminCRM() {
@@ -28,11 +29,11 @@ export default function AdminCRM() {
   const [selectedCourse, setSelectedCourse] = useState('all');
   const [fetchError, setFetchError] = useState('');
 
-  // Target Hashed credentials (SHA-256)
-  // Username: "VCODE" -> Hash: 882d83935db94e502e558bc06670aba4744b4d7216a7e7566517ee928169f445
-  // Password: "Vcode@9526" -> Hash: 21ffa69678dbb4a2ed7292ad640c35c1baf25c57ce93fecb39002da76586f345
-  const TARGET_USER_HASH = '882d83935db94e502e558bc06670aba4744b4d7216a7e7566517ee928169f445';
-  const TARGET_PASS_HASH = '21ffa69678dbb4a2ed7292ad640c35c1baf25c57ce93fecb39002da76586f345';
+  // Target Obfuscated credentials (Pure JS Hash)
+  // Username: "VCODE" -> Hash: 1cirer
+  // Password: "Vcode@9526" -> Hash: -eil8zn
+  const TARGET_USER_HASH = '1cirer';
+  const TARGET_PASS_HASH = '-eil8zn';
 
   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIkf-xmnCdyfzSYwmEKAPC9cR5V6Q3xEhjCosEZLsEWscNds87pj443PmrRKM9nU82Ag/exec';
 
@@ -50,14 +51,14 @@ export default function AdminCRM() {
     }
   }, [isAuthenticated]);
 
-  const handleLogin = async (e) => {
+  const handleLogin = (e) => {
     e.preventDefault();
     setLoginError('');
     setIsVerifying(true);
 
     try {
-      const userHash = await sha256(usernameInput.trim());
-      const passHash = await sha256(passwordInput.trim());
+      const userHash = simpleHash(usernameInput.trim());
+      const passHash = simpleHash(passwordInput.trim());
 
       if (userHash === TARGET_USER_HASH && passHash === TARGET_PASS_HASH) {
         setIsAuthenticated(true);

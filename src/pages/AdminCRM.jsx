@@ -29,10 +29,10 @@ export default function AdminCRM() {
   const [fetchError, setFetchError] = useState('');
 
   // Target Hashed credentials (SHA-256)
-  // Username: "VCODE" -> Hash: 632d43e5c70ef3d100067fb1179d67569103e30f142b781bc09320e8a715bf85
-  // Password: "Vcode@9526" -> Hash: 3dfc879d7cefe9d08fe3c93ee5b565bb49bb840f3531b26c7104d5500e5720de
-  const TARGET_USER_HASH = '632d43e5c70ef3d100067fb1179d67569103e30f142b781bc09320e8a715bf85';
-  const TARGET_PASS_HASH = '3dfc879d7cefe9d08fe3c93ee5b565bb49bb840f3531b26c7104d5500e5720de';
+  // Username: "VCODE" -> Hash: 882d83935db94e502e558bc06670aba4744b4d7216a7e7566517ee928169f445
+  // Password: "Vcode@9526" -> Hash: 21ffa69678dbb4a2ed7292ad640c35c1baf25c57ce93fecb39002da76586f345
+  const TARGET_USER_HASH = '882d83935db94e502e558bc06670aba4744b4d7216a7e7566517ee928169f445';
+  const TARGET_PASS_HASH = '21ffa69678dbb4a2ed7292ad640c35c1baf25c57ce93fecb39002da76586f345';
 
   const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIkf-xmnCdyfzSYwmEKAPC9cR5V6Q3xEhjCosEZLsEWscNds87pj443PmrRKM9nU82Ag/exec';
 

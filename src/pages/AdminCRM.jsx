@@ -15,6 +15,23 @@ function simpleHash(str) {
   return hash.toString(36);
 }
 
+// Helper to format timestamps without crashing on invalid dates
+function formatTimestamp(timestampStr) {
+  if (!timestampStr) return 'N/A';
+  try {
+    const d = new Date(timestampStr);
+    if (isNaN(d.getTime())) return String(timestampStr);
+    return d.toLocaleString('en-IN', {
+      day: 'numeric',
+      month: 'short',
+      hour: '2-digit',
+      minute: '2-digit'
+    });
+  } catch (e) {
+    return String(timestampStr);
+  }
+}
+
 export default function AdminCRM() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
   const [usernameInput, setUsernameInput] = useState('');
@@ -136,19 +153,26 @@ export default function AdminCRM() {
 
   // Filtering Logic
   const filteredLeads = leads.filter(lead => {
+    if (!lead) return false;
+    const name = String(lead.name || '').toLowerCase();
+    const email = String(lead.email || '').toLowerCase();
+    const phone = String(lead.phone || '').toLowerCase();
+    const message = String(lead.message || '').toLowerCase();
+    const course = String(lead.course || '').toLowerCase();
+
     const matchesSearch = 
-      (lead.name || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (lead.email || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (lead.phone || '').toLowerCase().includes(searchTerm.toLowerCase()) ||
-      (lead.message || '').toLowerCase().includes(searchTerm.toLowerCase());
+      name.includes(searchTerm.toLowerCase()) ||
+      email.includes(searchTerm.toLowerCase()) ||
+      phone.includes(searchTerm.toLowerCase()) ||
+      message.includes(searchTerm.toLowerCase());
       
     const matchesCourse = 
       selectedCourse === 'all' || 
-      (lead.course || '').toLowerCase().includes(selectedCourse.toLowerCase()) ||
-      (selectedCourse === 'testing' && (lead.course || '').toLowerCase().includes('testing')) ||
-      (selectedCourse === 'marketing' && (lead.course || '').toLowerCase().includes('marketing')) ||
-      (selectedCourse === 'python' && (lead.course || '').toLowerCase().includes('python')) ||
-      (selectedCourse === 'ai' && (lead.course || '').toLowerCase().includes('intelligence'));
+      course.includes(selectedCourse.toLowerCase()) ||
+      (selectedCourse === 'testing' && course.includes('testing')) ||
+      (selectedCourse === 'marketing' && course.includes('marketing')) ||
+      (selectedCourse === 'python' && course.includes('python')) ||
+      (selectedCourse === 'ai' && course.includes('intelligence'));
 
     return matchesSearch && matchesCourse;
   });
@@ -157,8 +181,10 @@ export default function AdminCRM() {
   const totalCount = leads.length;
   const filteredCount = filteredLeads.length;
   const courseCounts = leads.reduce((acc, lead) => {
-    const cName = lead.course || 'Other';
-    acc[cName] = (acc[cName] || 0) + 1;
+    if (lead) {
+      const cName = String(lead.course || 'Other');
+      acc[cName] = (acc[cName] || 0) + 1;
+    }
     return acc;
   }, {});
 
@@ -344,43 +370,47 @@ export default function AdminCRM() {
                 </tr>
               </thead>
               <tbody>
-                {filteredLeads.map((lead, index) => (
-                  <tr key={index}>
-                    <td className="lead-time">
-                      {lead.timestamp ? new Date(lead.timestamp).toLocaleString('en-IN', {
-                        day: 'numeric',
-                        month: 'short',
-                        hour: '2-digit',
-                        minute: '2-digit'
-                      }) : 'N/A'}
-                    </td>
-                    <td className="lead-name">{lead.name || 'N/A'}</td>
-                    <td className="lead-contacts">
-                      <span className="contact-email">{lead.email || 'N/A'}</span>
-                      <span className="contact-phone">{lead.phone || 'N/A'}</span>
-                    </td>
-                    <td className="lead-course">
-                      <span className="course-badge">{lead.course || 'N/A'}</span>
-                    </td>
-                    <td className="lead-message" title={lead.message}>
-                      {lead.message || <span className="no-msg">No message provided</span>}
-                    </td>
-                    <td className="lead-actions">
-                      <a href={`tel:${lead.phone}`} className="action-btn call" title="Call Student">
-                        <Phone size={14} />
-                      </a>
-                      <a 
-                        href={`https://wa.me/${(lead.phone || '').replace(/\+/g, '')}`} 
-                        target="_blank" 
-                        rel="noopener noreferrer" 
-                        className="action-btn wa" 
-                        title="Chat on WhatsApp"
-                      >
-                        <MessageSquare size={14} />
-                      </a>
-                    </td>
-                  </tr>
-                ))}
+                {filteredLeads.map((lead, index) => {
+                  if (!lead) return null;
+                  const name = String(lead.name || 'N/A');
+                  const email = String(lead.email || 'N/A');
+                  const phone = String(lead.phone || 'N/A');
+                  const course = String(lead.course || 'N/A');
+                  const message = String(lead.message || '');
+                  
+                  return (
+                    <tr key={index}>
+                      <td className="lead-time">
+                        {formatTimestamp(lead.timestamp)}
+                      </td>
+                      <td className="lead-name">{name}</td>
+                      <td className="lead-contacts">
+                        <span className="contact-email">{email}</span>
+                        <span className="contact-phone">{phone}</span>
+                      </td>
+                      <td className="lead-course">
+                        <span className="course-badge">{course}</span>
+                      </td>
+                      <td className="lead-message" title={message}>
+                        {message || <span className="no-msg">No message provided</span>}
+                      </td>
+                      <td className="lead-actions">
+                        <a href={`tel:${phone}`} className="action-btn call" title="Call Student">
+                          <Phone size={14} />
+                        </a>
+                        <a 
+                          href={`https://wa.me/${phone.replace(/\+/g, '')}`} 
+                          target="_blank" 
+                          rel="noopener noreferrer" 
+                          className="action-btn wa" 
+                          title="Chat on WhatsApp"
+                        >
+                          <MessageSquare size={14} />
+                        </a>
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

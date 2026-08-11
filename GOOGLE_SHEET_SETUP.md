@@ -26,25 +26,31 @@ Follow these simple steps to configure your Google Sheet backend:
 ```javascript
 function doPost(e) {
   try {
-    // Open the active spreadsheet
     var doc = SpreadsheetApp.getActiveSpreadsheet();
     var sheet = doc.getSheetByName("Leads") || doc.getSheets()[0];
     
-    // Parse the incoming JSON post payload
-    var data = JSON.parse(e.postData.contents);
+    var data;
     
-    // Extract variables
-    var name = data.name || "";
-    var email = data.email || "";
-    var phone = data.phone || "";
-    var course = data.course || "";
-    var message = data.message || "";
+    // Robust parsing logic
+    if (e.postData && e.postData.contents) {
+      try {
+        data = JSON.parse(e.postData.contents);
+      } catch (parseError) {
+        data = e.parameter;
+      }
+    } else {
+      data = e.parameter;
+    }
+    
+    var name = data.name || e.parameter.name || "";
+    var email = data.email || e.parameter.email || "";
+    var phone = data.phone || e.parameter.phone || "";
+    var course = data.course || e.parameter.course || "";
+    var message = data.message || e.parameter.message || "";
     var timestamp = new Date();
     
-    // Append the row to Google Sheet
     sheet.appendRow([timestamp, name, email, phone, course, message]);
     
-    // Return success response to client
     return ContentService.createTextOutput(JSON.stringify({ status: "success" }))
       .setMimeType(ContentService.MimeType.JSON);
       
@@ -54,7 +60,38 @@ function doPost(e) {
   }
 }
 
-// Handle preflight CORS requests automatically
+function doGet(e) {
+  try {
+    var doc = SpreadsheetApp.getActiveSpreadsheet();
+    var sheet = doc.getSheetByName("Leads") || doc.getSheets()[0];
+    var rows = sheet.getDataRange().getValues();
+    
+    var data = [];
+    if (rows.length > 1) {
+      var headers = rows[0];
+      for (var i = 1; i < rows.length; i++) {
+        var row = rows[i];
+        var obj = {};
+        for (var j = 0; j < headers.length; j++) {
+          var val = row[j];
+          if (val instanceof Date) {
+            obj[headers[j].toLowerCase()] = val.toISOString();
+          } else {
+            obj[headers[j].toLowerCase()] = val;
+          }
+        }
+        data.push(obj);
+      }
+    }
+    
+    return ContentService.createTextOutput(JSON.stringify({ status: "success", data: data }))
+      .setMimeType(ContentService.MimeType.JSON);
+  } catch (error) {
+    return ContentService.createTextOutput(JSON.stringify({ status: "error", message: error.toString() }))
+      .setMimeType(ContentService.MimeType.JSON);
+  }
+}
+
 function doOptions(e) {
   return ContentService.createTextOutput("")
     .setMimeType(ContentService.MimeType.TEXT);

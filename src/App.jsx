@@ -16,6 +16,7 @@ import Blog from './pages/Blog';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
 import Terms from './pages/Terms';
+import AdminCRM from './pages/AdminCRM';
 
 export default function App() {
   const [isEnquiryOpen, setIsEnquiryOpen] = useState(false);
@@ -49,6 +50,7 @@ export default function App() {
             <Route path="/contact" element={<Contact />} />
             <Route path="/privacy" element={<Privacy />} />
             <Route path="/terms" element={<Terms />} />
+            <Route path="/admin-secret" element={<AdminCRM />} />
             {/* Fallback route redirecting back to Home */}
             <Route path="*" element={<Navigate to="/" replace />} />
           </Routes>
